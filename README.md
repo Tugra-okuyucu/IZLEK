@@ -1,30 +1,29 @@
 # İzlek 5.7
 
-[Web kaydı, telefon kısayolu ve sürüm geçmişi](YENILIKLER-5.7.md)
+[Web capture, phone shortcut and version history](YENILIKLER-5.7.md)
 
-[Telefon analizi ve test sonuçları](YENILIKLER-5.6.md)
+[Phone analysis and test results](YENILIKLER-5.6.md)
 
-[Yeni araçlar ve 4 projenin karşılaştırması](YENILIKLER-5.5.md)
+[New tools and a comparison of four projects](YENILIKLER-5.5.md)
 
-## Yerel model ve takip
+## Local model and tracking
 
-Windows'ta Node.js ve Ollama kuruluysa, indirilen Qwen modeliyle çalışmak için `scripts/Izlek-Yerel-YZ.cmd` dosyasını açın. Model bilgisayarınızda çalışır. Site sorarsa İzlek için yerel ağ erişimine izin verin. Araştırma asistanında veya Z01'de yerel modeli seçip sonucu ve kaynak numaralarını kontrol edin. Model yanıt vermezse uygulama yerel metin seçimini ayrıca belirtir. Bilgisayar yeniden başladığında başlatıcıyı yeniden açın.
+On Windows, if Node.js and Ollama are installed, open `scripts/Izlek-Yerel-Y2.cmd` to work with the downloaded Qwen model. The model runs on your computer. If prompted, allow İzlek access to the local network. Select the local model in the research assistant or Z01 and check the server and source numbers. If the model does not respond, the application separately indicates the local text selection. Restart the launcher when the computer restarts.
 
-Y06'da son sunucu çalışmasını ve kaynak durumunu ayrı izleyin. Sayfa açıkken yapılan gecikmiş kontroller zamanlayıcının çalıştığını göstermez. Site içindeki web takibi yerel modelden bağımsızdır.
+In Y06, monitor the last server run and the source status separately. Delayed checks performed while the page is open do not show that the scheduler is running. Web tracking within the site is independent of the local model.
 
-M06 imza, dosya eşleşmesi ve sertifika güvenini ayrı değerlendirir. Çevrimiçi sertifika iptali sorgusu yapmaz. K03 için anonim kontrol dosyası `examples/anonim-kalite.csv` içinde bulunur.
+M06 evaluates signatures, file matches and certificate trust separately. It does not perform online certificate revocation checks. The anonymous control file for K03 is `examples/anonim-kalite.csv`.
 
-[Web takibi, kaynaklar ve kontroller](YENILIKLER-5.3.md)
+[Web tracking, sources and checks](YENILIKLER-5.3.md)
 
-[Atölye kullanım kılavuzu ve 72 kontrol](YENILIKLER-5.2.md)
+[Workshop user guide and 72 checks](YENILIKLER-5.2.md)
 
-[İzlek 5.1 araçlarını örnek verilerle deneyin](YENILIKLER-5.1.md). Kılavuz, incelenen on projeyi ve her uyarlamanın sınırlarını gösterir.
+[Try the İzlek 5.1 tools with sample data](YENILIKLER-5.1.md). The guide covers the ten projects examined and the limits of each adaptation.
+A personal application for open-source research files, evidence review and reporting. The static site root is the `dist` directory. Run it over HTTPS or localhost. Opening files by double-clicking may prevent ES modules and browser security features from working.
 
-Kişisel açık kaynak araştırma dosyaları, kanıt inceleme ve raporlama uygulaması. Statik site kökü dist dizinidir. HTTPS veya localhost üzerinde çalıştırın. Dosyaları çift tıklayarak açmak ES modüllerini ve tarayıcı güvenlik işlevlerini engelleyebilir.
+## Installation
 
-## Kurulum
-
-Node.js 24 ile aşağıdaki adımları izleyin. Derlenmiş sürüm dist içinde de yer alır.
+Follow the steps below with Node.js 24. The compiled version is also included in `dist`.
 
 ```sh
 npm ci --ignore-scripts
@@ -33,68 +32,68 @@ npm test
 python3 -m http.server 8080 --directory dist
 ```
 
-Arayüz, stiller, dosya yönetimi ve eklentiler `src/` altında geliştirilir. Yeni araç veya okuyucu için [geliştirici rehberine](GELISTIRME.md) bakın. `dist/` hem üretilen çıktıları hem sabit varlıkları içerir. Bu klasörün tamamını silmeyin.
+The interface, styles, file management and extensions are developed under `src/`. For a new tool or reader, see the [developer guide](GELISTIRME.md). `dist/` contains both generated output and static assets. Do not delete the entire directory.
 
-## Temel kullanım
+## Basic use
 
-İlk açılışta Terminal görünümü seçilidir. Önceki renk ve mod tercihleri korunur. Ctrl+K veya ⌘K ile araç, sayfa ve not bulun. / tuşu araştırma alanını açar. Dosyalarım araması sadece görünen başlıklarda çalışır. Açık dosyada silme işlemi Ayarlar menüsündedir. OSINT rehberi ve Excel şablonu Yardım ve gizlilik penceresindedir. Metin sayacı Araçlar içindeki Dosya ve metin kategorisindedir.
+On first launch, the Terminal view is selected. Previous color and mode preferences are retained. Use Ctrl+K or ⌘K to find tools, pages and notes. The / key opens the research area. File search works only on visible headings. Delete the open file from the Settings menu. The OSINT guide and Excel template are in the Help and Privacy window. The text counter is in the File and Text category under Tools.
 
-## İlk araştırma
+## First research
 
-1. Örneği incele ile tamamen kurgusal bir çalışma açabilirsiniz. Her tıklama ayrı bir yerel örnek oluşturur. Yeni dosya ile kendi sorunuz için bir dosya açın.
-2. Bir kaynağı Araştır sekmesinde seçin. Açık profilleri tek tek, resmî bağlantılar ve yayınlarla karşılaştırın. Arama sonucu olmaması bir hesabın bulunmadığını kanıtlamaz. Başka bir sayfaya giderken şifreli çalışma alanı kapanır.
-3. Ortak bir iddia için aynı ifadeyi kullanın. Bildirilen değer, olay tarihi ve ilk yayıncıyı ayrı girin. Açık bir bağlantı veya ad benzerliği kimlik kanıtı sayılmaz.
-4. PDF, düz metin veya görsel sürükleyin. Metin ve SHA-256 özeti alınır, asıl dosyayı ayrıca saklayın. Tek dosya sınırı 24 MB, video 100 MB, çalışma başına en çok 200 bulgu. PDF metin çıkarımı ilk 70 sayfa ve 60.000 karakter ile sınırlıdır. Taranmış belgeler için sayfa görseline OCR uygulayın.
-5. Analiz bölümünde kaynak eşleşmelerini ve tarih farklarını inceleyin. Fingerprint benzer başlıkları gruplar. Farklı yazımları birleştirirken yanlış eşleşmeler mümkündür. Ortak kaynak kontrolü yayıncı, adres ve ilk 3500 karakterdeki kelime örtüşmesini kullanır. TextRank seçili cümleleri alıntılar. Türler anahtar kelimelerle önerilir. Yerel üretken değerlendirme yalnızca Türkçe Prompt API desteği olan tarayıcılarda kullanılabilir.
-6. Rapor altında PDF, Word, Excel veya JSON indirin. Şifreli saklamak için Kasa yedeği seçin. JSON dosyalarını ana ekrandan kopya olarak geri yükleyin.
+1. Use "Inspect example" to open a completely fictional workspace. Each click creates a separate local example. Use New file to open a file for your own question.
+2. Select a source in the Research tab. Compare open profiles one by one with official links and publications. A lack of search results cannot prove that an account does not exist. Navigating to another page closes the encrypted workspace.
+3. Use the same wording for a shared claim. Enter the reported value, event date and first publisher separately. An explicit link or name similarity is not proof of identity.
+4. Drag in a PDF, plain text or image. Text and a SHA-256 digest are extracted; keep the original file separately. The limit is 24 MB per file, 100 MB for video, and 200 findings per workspace. PDF text extraction is limited to the first 70 pages and 60,000 characters. For scanned documents, apply OCR to a page image.
+5. In Analysis, inspect source matches and date differences. Fingerprint groups similar titles. Mismatches can occur when combining different spellings. The common-source check uses the publisher, address, and word overlap in the first 3,500 characters. TextRank quotes selected sentences. Types are suggested using keywords. Local generative assessment is available only in browsers supporting the Turkish Prompt API.
+6. Under Reports, download PDF, Word, Excel or JSON. Select a Vault backup for encrypted storage. Restore JSON files as copies from the home screen.
 
-## Saklama ve erişim
+## Storage and access
 
-Yeni çalışma dosyaları Dexie ve IndexedDB ile tarayıcıda saklanır. Parola seçilmişse PBKDF2 SHA-256, 600.000 tur, rastgele 16 bayt tuz ve her kayıtta yeni 12 bayt IV ile AES-256-GCM kullanılır. Dosya kimliği ve son değişiklik zamanı açıktır. Parola kurtarılamaz. Eski defter ve önceki dışa aktarımlar şifrelenmez. Kilitle ve çık açık dosyayı kapatır. Tarayıcı verilerini silmeden önce yedek alın. İndirilmiş normal raporlar ve CSV / JSON çıktıları şifresizdir.
+New work files are stored in the browser using Dexie and IndexedDB. If a password is set, AES-256-GCM is used with PBKDF2 SHA-256, 600,000 iterations, a random 16-byte salt, and a new 12-byte IV for each save. The file ID and last modified time remain visible. The password cannot be recovered. Legacy notebooks and previous exports are not encrypted. Lock and exit closes the open file. Back up your data before clearing browser data. Downloaded standard reports and CSV / JSON outputs are unencrypted.
 
-Bağlantılar bölümünde YouTube Data API v3 için kısıtlı bir API anahtarı veya Google OAuth web istemcisi kullanılabilir. Google Cloud'da gösterilen tam yönlendirme adresini ve izin verilen kökeni kaydedin. İzin ekranında youtube.readonly kapsamı gerekebilir. Google hesap bağlantısına istemci sırrı veya hesap şifresi girilmez. Anahtar ve erişim belirteci yalnızca bellekte tutulur. Anahtarı yalnızca site kökenine ve YouTube API'ye kısıtlayın. Diğer sosyal hizmetlerde oturum doğrudan o platformda açılır. Dış arama ve API isteklerinde sorgu seçilen hizmete iletilir. Web sayfalarının okunması CORS iznine bağlıdır. HTML yapıştırma cihazda çalışır.
+In Connections, you can use a restricted API key or a Google OAuth web client for YouTube Data API v3. Register the exact redirect URI and authorized origin shown in Google Cloud. The consent screen may require the youtube.readonly scope. No client secret or account password is entered for a Google account connection. The key and access token are kept only in memory. Restrict the key to the site origin and the YouTube API. For other social services, sign in directly on the relevant platform. External searches and API requests send the query to the selected service. Reading web pages depends on CORS permission. Pasting HTML runs on the device.
 
-## Açık kaynaklar
+## Open-source components
 
-Cytoscape.js bağlantıları, D3 zaman grafiğini, Apache ECharts durum grafiğini, Motion geçişleri, Lucide simgeleri ve Dexie yerel depolamayı sağlar. Tesseract.js Türkçe ve İngilizce, PDF.js metin çıkarma, exifr üst veri, FFmpeg.wasm kare çıkarma içindir. EXIF ve C2PA işaret taraması kriptografik doğrulama yapmaz. İmza için Content Credentials bağlantısı vardır.
+Cytoscape.js provides connections, D3 the timeline, Apache ECharts the status chart, Motion transitions, Lucide icons, and Dexie local storage. Tesseract.js handles Turkish and English OCR, PDF.js text extraction, exifr metadata, and FFmpeg.wasm frame extraction. EXIF and C2PA marker scanning does not perform cryptographic verification. A Content Credentials link is provided for signatures.
 
-OpenRefine FingerprintKeyer kaynak dosyası 40ebddc06712faff027b038cc23c932c3445e068 sürümünden alınmıştır. Derleme bu kaynaktan karakter dönüşümlerini çıkarır. Algoritmanın tarayıcı uyarlaması src/core.js içinde bulunur. Tam masaüstü uygulaması ayrı çalışır. Analiz bölümünden CSV ve işlem JSON'unu indirip OpenRefine projesine alın. Undo / Redo bölümünden Apply ile işlem JSON'unu uygulayın. Düzenlenen CSV'yi İzlek'e ekleyebilirsiniz.
+The OpenRefine FingerprintKeyer source file was taken from revision 40ebddc06712faff027b038cc23c932c3445e068. The build extracts character transformations from this source. The browser adaptation of the algorithm is in src/core.js. The full desktop application runs separately. Download the CSV and operation JSON from Analysis and import them into an OpenRefine project. Apply the operation JSON via Apply in Undo / Redo. You can then add the edited CSV to İzlek.
 
-Bağımlılık sürümleri package-lock.json içinde sabitlenmiştir. Lisanslar dist/mod/licenses.txt ve dist/lib içindedir. FFmpeg çekirdeği @ffmpeg/core 0.12.10 paketinin tek iş parçacıklı dağıtımıdır. Çekirdek kaynağı ve derleme betikleri https://github.com/ffmpegwasm/ffmpeg.wasm ile https://github.com/FFmpeg/FFmpeg adreslerinde bulunur. FFmpeg dosyaları ilk kare isteğinde tarayıcıda birleştirilir.
+Dependency versions are pinned in package-lock.json. Licenses are in dist/mod/licenses.txt and dist/lib. The FFmpeg core is the single-threaded distribution of @ffmpeg/core 0.12.10. Core source and build scripts are in https://github.com/ffmpegwasm/ffmpeg.wasm and https://github.com/FFmpeg/FFmpeg. FFmpeg files are assembled in the browser on the first frame request.
 
 
-## Eklentiler
+## Integrations
 
-Sol menüden, ana ekrandan veya açık dosyanın Eklentiler sekmesinden ulaşılır. Doğrudan bağlantı için adresin sonuna #integrations ekleyin. Okuma bir önizleme oluşturur. Bir satır seçip kaydedene kadar araştırma dosyanız değişmez. Özgün dosyalar dış hizmetlere gönderilmez. Kullanıcının açtığı harici web siteleri ve indirilen açık metin dosyaları kendi gizlilik koşullarına tabidir.
+Access these from the left menu, the home screen, or the Integrations tab of an open file. Add #integrations to the end of the address for a direct link. Reading creates a preview. Your research file does not change until you select and save a row. Original files are not sent to external services. External websites opened by the user and downloaded plain-text files are subject to their own privacy terms.
 
-| Proje | İzlek'teki işlem |
+| Project | Function in İzlek |
 | --- | --- |
-| Kaynak takibi | RSS, Atom ve Crossref kayıtlarını toplar, bağlantıları tekilleştirir ve panel açıkken özetler. |
-| İşlem akışı | CSV'deki yönlü işlemleri ve para birimi başına net hareketleri gösterir. |
-| STIX ilişkileri | Aynı JSON paketindeki varlıkları ve aralarındaki yönlü ilişkileri bulguya dönüştürür. |
-| ArchiveBox | Auto Archiver üzerinden JSON dizinini okur ve arşivlenecek adresleri TXT olarak dışa aktarır. |
-| SRT altyazı | Yerel altyazı dosyasındaki metinleri zaman koduyla birlikte önizler. |
-| [ExifTool](https://github.com/exiftool/exiftool) | Cihazda salt okunur üst veri çıkarımı ve ExifTool JSON. GPS varsayılan olarak kapalıdır. |
-| [Bellingcat OSM Search](https://github.com/bellingcat/osm-search) | Barındırılan harita aracına erişim ve name, lat, lng sütunlarını içeren CSV dosyasının incelenmesi. |
-| [Overpass Turbo](https://github.com/tyrasd/overpass-turbo) | Kamuya açık yer türüne göre harita sorgusunu hazırlar. Haritayı ve alanı kullanıcı seçer. GeoJSON ve Overpass JSON sonuçlarını okur. Harita verisi © OpenStreetMap katkıcıları, [ODbL](https://www.openstreetmap.org/copyright). |
-| [ArchiveWeb.page](https://github.com/webrecorder/archiveweb.page) | WACZ içindeki pages/pages.jsonl ve pages/extraPages.jsonl sayfa dizinlerini okur. Kayıt ve yeniden oynatma için harici uygulamalar kullanılır. |
-| [Auto Archiver](https://github.com/bellingcat/auto-archiver) | Seçilen adresleri webpages sütunuyla CSV'ye aktarır. Sonuç CSV veya JSON kayıtlarından kaynak, tarih ve durum alanlarını okur. Arşivleme ayrıca çalıştırılır. |
-| [OpenSanctions](https://github.com/opensanctions/opensanctions) | Resmî sitede arama ve FollowTheMoney JSON, NDJSON veya CSV sonuçlarını inceleme. Veritabanı dağıtılmaz. [Veri lisansı ve kaynak kısıtları](https://www.opensanctions.org/licensing/) ayrıca geçerlidir. |
-| [OpenAleph](https://github.com/openaleph/openaleph) | ZIP içindeki XLSX dizini, XLSX, JSON, CSV ve yerel DOCX, PDF veya metin araması. Sunucu kurulmaz, arama seçilen dizin ve belgelerle sınırlıdır. |
-| [Sherlock](https://github.com/sherlock-project/sherlock) ve [Maigret](https://github.com/soxoj/maigret) | Profil raporları panelinde mevcut CSV, TXT, JSON veya NDJSON çıktılarındaki adayları gösterir. Kimlik eşleştirmesi yapılmaz. |
-| Subfinder | Yetkili kurumun önceden hazırlanmış TXT veya JSONL envanterinin yerel kalite özeti. Adresler saklanmaz. |
+| Source tracking | Collects RSS, Atom and Crossref records, deduplicates links, and summarizes them while the panel is open. |
+| Transaction flow | Shows directed transactions in a CSV and net movements by currency. |
+| STIX relationships | Turns entities and their directed relationships in the same JSON package into findings. |
+| ArchiveBox | Reads a JSON index through Auto Archiver and exports addresses to archive as TXT. |
+| SRT subtitles | Previews text from a local subtitle file alongside timecodes. |
+| [ExifTool](https://github.com/exiftool/exiftool) | Read-only metadata extraction and ExifTool JSON on the device. GPS is off by default. |
+| [Bellingcat OSM Search](https://github.com/bellingcat/osm-search) | Access to the hosted map tool and inspection of a CSV containing name, lat and lng columns. |
+| [Overpass Turbo](https://github.com/tyrasd/overpass-turbo) | Prepares a map query by public place type. The user selects the map and area. Reads GeoJSON and Overpass JSON results. Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). |
+| [ArchiveWeb.page](https://github.com/webrecorder/archiveweb.page) | Reads the pages/pages.jsonl and pages/extraPages.jsonl indexes in a WACZ file. External tools are used for recording and replay. |
+| [Auto Archiver](https://github.com/bellingcat/auto-archiver) | Exports selected addresses to CSV with a webpages column. Reads source, date and status fields from result CSV or JSON records. Archiving is run separately. |
+| [OpenSanctions](https://github.com/opensanctions/opensanctions) | Searches the official site and inspects FollowTheMoney JSON, NDJSON or CSV results. The database is not distributed. [Data license and source restrictions](https://www.opensanctions.org/licensing/) also apply. |
+| [OpenAleph](https://github.com/openaleph/openaleph) | Searches an XLSX index in a ZIP, XLSX, JSON, CSV and local DOCX, PDF or text. No server is installed; search is limited to selected indexes and documents. |
+| [Sherlock](https://github.com/sherlock-project/sherlock) and [Maigret](https://github.com/soxoj/maigret) | Shows candidates from existing CSV, TXT, JSON or NDJSON output in the profile reports panel. No identity matching is performed. |
+| Subfinder | Local quality summary of an authorized organization's prepared TXT or JSONL inventory. Addresses are not stored. |
 
-ExifTool 13.69, @colorhythm/exiftool-wasm 1.0.14 üzerinden WebAssembly ile yüklenir. Sürüm ve kaynak bilgileri dist/mod/exif-build.json dosyasındadır. Phil Harvey'nin ExifTool kodu için dist/lib/ExifTool-Artistic.txt, WebAssembly bağlayıcısı için dist/mod/licenses.txt dosyasına bakın. Diğer projeler için İzlek'in kendi modülleri, açık veri biçimleri veya harici web arayüzleri kullanılır.
+ExifTool 13.69 is loaded with WebAssembly via @colorhythm/exiftool-wasm 1.0.14. Version and source information is in dist/mod/exif-build.json. See dist/lib/ExifTool-Artistic.txt for Phil Harvey's ExifTool code and dist/mod/licenses.txt for the WebAssembly binding. Other projects use İzlek's own modules, open data formats, or external web interfaces.
 
-ZIP ve WACZ başına 120 MB, diğer dosyalar başına 24 MB sınırı vardır. OpenAleph için aynı anda en fazla 25 dosya ve toplam 120 MB seçilebilir. Önizleme başına en fazla 5.000 kayıt okunur. Arşivden okunan dizinler toplam 18 MB, tek dizin 12 MB ve en fazla 30 bileşenle sınırlıdır. Formül, makro, WARC veya arşivdeki web kodu çalıştırılmaz.
+ZIP and WACZ files are limited to 120 MB each; other files to 24 MB each. For OpenAleph, up to 25 files and 120 MB total can be selected at once. At most 5,000 records are read per preview. Indexes read from an archive are limited to 18 MB total, 12 MB per index, and 30 components. Formulas, macros, WARC, and web code in archives are not executed.
 
 
-## Temalar ve araştırma defteri
+## Themes and research notebook
 
-Görünüm sayfasında dokuz renk paletinden birini seçin. Açık, koyu ve sistem modu, metin boyutu, hareket ve saydamlık tercihleri tarayıcıda saklanır. Temalara ve deftere doğrudan ulaşmak için site adresinin sonuna #themes veya #notes ekleyin.
+On the Appearance page, choose one of nine color palettes. Light, dark and system modes, text size, motion and transparency preferences are stored in the browser. Add #themes or #notes to the site address for direct access to themes or the notebook.
 
-Araştırma defterinde kart ve liste görünümü, projeler, etiketler, not renkleri, filtreleme ve sabitleme kullanabilirsiniz. Not penceresinde dört şablon vardır. Yazı araçları Markdown başlık, kalın, italik, liste, alıntı ve görev işaretleri ekler. İzlek ayrıca çift eşittir işaretleri arasındaki metni vurgular. Araç çubuğunda önizleme ve odak modu bulunur. Ctrl veya ⌘ ile B kalın, I italik, S kaydet kısayoludur. Esc ile odak modundan çıkabilirsiniz.
+In the research notebook, you can use card and list views, projects, tags, note colors, filters, and pinning. The note window has four templates. Writing tools add Markdown headings, bold, italics, lists, quotes and task markers. İzlek also highlights text between double equals signs. The toolbar includes preview and focus modes. Ctrl or ⌘ with B, I or S is the shortcut for bold, italics or save. Press Esc to exit focus mode.
 
-Düzenlemeler durakladığınızda ayrı taslak olarak saklanır. Bir taslağı silmek son kaydedilen notu korur. Notun kendisini silmek ona ait taslağı da kaldırır. Taslaklar dışa aktarılmaz. Yedeklemeden önce açık taslakları kaydedin ve filtreleri temizleyin. JSON yedeği proje, sabitleme, renk, etiket ve değerlendirmeleri korur. Markdown, CSV, RIS ve yazdırma çıktıları da geçerli filtreleri izler.
+Edits are stored as separate drafts when you pause. Deleting a draft preserves the last saved note. Deleting the note also removes its draft. Drafts are not exported. Save open drafts and clear filters before backing up. A JSON backup preserves projects, pins, colors, tags and ratings. Markdown, CSV, RIS and print outputs also follow the active filters.
 
-Defter ve taslakları şifresiz yerel tarayıcı verileridir. Hassas bulgular için parola korumalı araştırma dosyalarını tercih edin. Araştırma dosyasında aynı araçlarla biçimlendirilen gözlemler genel defterde taslak oluşturmaz. Bu gözlemleri dosyayı kapatmadan önce kaydedin.
+The notebook and drafts are unencrypted local browser data. Prefer password-protected research files for sensitive findings. Observations formatted with the same tools in a research file do not create drafts in the general notebook. Save these observations before closing the file.
